@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>流年絮语</title>
+  <!-- 引用国内常用图标库：Font Awesome (CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #1a1a1a;
+      background-image: url('background.png');
+      background-size: cover;
+      background-position: center;
+      background-blend-mode: overlay;
+      background-color: #1a1a1a;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 4px;
+    }
+
+    /* 头像 */
+    .avatar-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      background: #2a2a2a;
+      transition: transform 0.2s;
+      display: block;
+    }
+    .avatar:hover {
+      transform: scale(1.02);
+    }
+
+    .title-name {
+      text-align: center;
+      font-weight: 700;
+      font-size: 2.1rem;
+      letter-spacing: 0.02em;
+      margin-top: 4px;
+      margin-bottom: 4px;
+      color: #f5f5f7;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    .sub-motto {
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 300;
+      font-style: italic;
+      color: #b0b0b0;
+      letter-spacing: 0.5px;
+      margin-bottom: 28px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    /* ===== 卡片 — 高度缩小，内边距收紧 ===== */
+    .card-item {
+      background: rgba(50, 50, 50, 0.3);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      border-radius: 28px;
+      padding: 10px 20px 10px 20px;   /* 上下内边距缩小 */
+      margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.2);
+      border: none !important;
+      outline: none !important;
+      transition: box-shadow 0.2s, background 0.2s;
+      cursor: pointer;
+      min-height: 52px;              /* 固定最小高度，适配一行 */
+      display: flex;
+      align-items: center;
+    }
+    .card-item:hover {
+      background: rgba(60, 60, 60, 0.35);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+      border: none !important;
+      outline: none !important;
+    }
+    .card-item:focus,
+    .card-item:focus-visible,
+    .card-item:active {
+      border: none !important;
+      outline: none !important;
+    }
+
+    .group-card {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    /* ===== Group 卡片内容：删除图标，只留文字 ===== */
+    .group-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    .group-text {
+      font-size: 1.0rem;
+      font-weight: 300;
+      color: #e0e0e0;
+      letter-spacing: 0.5px;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    /* ===== 切割线 ===== */
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 16px 0 18px 0;
+      gap: 10px;
+    }
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(255,255,255,0.12), transparent);
+    }
+    .divider-icon {
+      color: rgba(255,255,255,0.15);
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+    }
+
+    /* ===== 社交图标 — 白色 ===== */
+    .social-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 4px;
+      margin: 6px 0 8px 0;
+    }
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      height: auto;
+      background: none !important;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-radius: 0;
+      box-shadow: none !important;
+      border: none !important;
+      outline: none !important;
+      font-size: 2.0rem;
+      text-decoration: none;
+      transition: transform 0.2s ease;
+      padding: 4px;
+    }
+    .social-link i {
+      color: #f0f0f0 !important;   /* 白色 */
+      filter: none;
+      transition: color 0.2s;
+    }
+    .social-link:hover {
+      transform: translateY(-3px) scale(1.05);
+      background: none !important;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+    }
+    .social-link:hover i {
+      color: #ffffff !important;
+    }
+    .social-link:focus,
+    .social-link:focus-visible,
+    .social-link:active {
+      background: none !important;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+    }
+
+    .footer-note {
+      text-align: right;
+      font-size: 0.7rem;
+      opacity: 0.25;
+      margin-top: 10px;
+      letter-spacing: 2px;
+      color: #ccc;
+    }
+
+    @media (max-width: 460px) {
+      .container {
+        padding: 0 2px;
+      }
+      .title-name {
+        font-size: 1.8rem;
+      }
+      .social-link {
+        font-size: 1.6rem;
+      }
+      .card-item {
+        padding: 8px 16px 8px 16px;
+        min-height: 44px;
+      }
+      .group-text {
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="avatar-wrapper">
+      <img class="avatar" src="http://q1.qlogo.cn/g?b=qq&nk=3355236800&s=640" alt="头像" referrerpolicy="no-referrer">
+    </div>
+
+    <div class="title-name">流年絮语</div>
+
+    <div class="sub-motto">那年你阳光明媚,我不及你</div>
+
+    <!-- 4个社交图标 — 白色 -->
+    <div class="social-row">
+      <a href="https://qm.qq.com/q/mnlt4WYQtG" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="QQ">
+        <i class="fab fa-qq"></i>
+      </a>
+      <a href="http://github.com/Couest" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
+        <i class="fab fa-github"></i>
+      </a>
+      <a href="weixin://contacts/profile/Couest" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="微信">
+        <i class="fab fa-weixin"></i>
+      </a>
+      <a href="https://v.douyin.com/lN9b7aq-1QE/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="抖音">
+        <i class="fab fa-tiktok"></i>
+      </a>
+    </div>
+
+    <!-- Group 卡片 — 无图标，仅文字 -->
+    <a href="https://qm.qq.com/q/mnlt4WYQtG" target="_blank" rel="noopener noreferrer" class="group-card">
+      <div class="card-item">
+        <div class="group-content">
+          <span class="group-text">相逢不必问来路，此间欢席静候君至</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</body>
+</html>
